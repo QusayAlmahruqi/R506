@@ -79,3 +79,38 @@ navigator.geolocation.getCurrentPosition(function(p) {
     marker.position.set(pos.x, pos.y, pos.z);
 });
 
+
+
+
+// Add a country flag on Earth
+function addFlag(lat, lon, image) {
+    const pos = latLonToXYZ(lat, lon, 1.05);
+    const texture = new THREE.TextureLoader().load(image);
+
+    const flag = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.25, 0.15),
+        new THREE.MeshBasicMaterial({ map: texture, side: THREE.DoubleSide })
+    );
+
+    flag.position.set(pos.x, pos.y, pos.z);
+    flag.lookAt(pos.x * 2, pos.y * 2, pos.z * 2);
+    earth.add(flag);
+}
+
+// Coordinates from REST Countries
+addFlag(60, -95, 'canada.png');
+addFlag(46, 2, 'france.png');
+addFlag(21, 57, 'oman.png');
+
+// Load the flag image
+const flag = new THREE.TextureLoader().load('canada.png');
+const flagMarker = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.25, 0.15),
+    new THREE.MeshBasicMaterial({ map: flag, side: THREE.DoubleSide })
+);
+
+flagMarker.position.set(canada.x, canada.y, canada.z);
+flagMarker.lookAt(canada.x * 2, canada.y * 2, canada.z * 2);
+earth.add(flagMarker);
+
+
