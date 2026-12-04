@@ -1,7 +1,6 @@
 // Base: https://threejs.org/manual/pages/creating-a-scene.html
 // Adaptation pour le TD3 : sphère terrestre
 
-
 import * as THREE from 'three';
 
 // Source: https://threejs.org/manual/pages/creating-a-scene.html
@@ -44,3 +43,39 @@ function animate() {
 }
 
 renderer.setAnimationLoop(animate);
+
+
+// Convert GPS coordinates to 3D coordinates
+function latLonToXYZ(lat, lon, r = 1) {
+    const phi = lat * Math.PI / 180;
+    const theta = lon * Math.PI / 180;
+
+    const x = r * Math.cos(phi) * Math.sin(theta);
+    const y = r * Math.sin(phi);
+    const z = -r * Math.cos(phi) * Math.cos(theta);
+
+    return { x, y, z };
+}
+
+console.log(latLonToXYZ(0, 0));
+
+
+
+//red mark on Earth
+const marker = new THREE.Mesh(
+    new THREE.SphereGeometry(0.03, 16, 16),
+    new THREE.MeshBasicMaterial({ color: 0xff0000 })
+);
+earth.add(marker);
+
+
+// Get GPS position and move the marker
+navigator.geolocation.getCurrentPosition(function(p) {
+    const pos = latLonToXYZ(
+        p.coords.latitude,
+        p.coords.longitude,
+        1.03
+    );
+    marker.position.set(pos.x, pos.y, pos.z);
+});
+
