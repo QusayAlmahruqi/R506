@@ -1,1 +1,48 @@
-<h1>TD1 - Exercice 2</h1>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>TD1 - Exercice 2</title>
+
+    <!-- leaflet: https://leafletjs.com/examples/quick-start/ -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <style>
+        /* this is for the map size */
+        #map { height: 500px; }
+    </style>
+</head>
+<body>
+    <h2>TD1 - Exercice 2</h2>
+    <div id="map"></div>
+
+    <script>
+        // this creates the map starting in nice
+        const map = L.map('map').setView([43.7, 7.26], 12);
+
+        // this shows the map from openstreetmap
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        // this gets my gps position
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            // this moves the map to my position
+            map.setView([lat, lon], 15);
+
+            // this adds a marker for my position
+            L.marker([lat, lon]).addTo(map)
+                .bindPopup("My position");
+
+        }, function(error) {
+            // this shows an error if gps does not work
+            console.log("GPS error:", error.message);
+        });
+    </script>
+</body>
+</html>
