@@ -119,49 +119,50 @@
             }
         });
 
-            
-                const scene = createScene();
+        const scene = createScene();
 
+        // this gets my gps position
+        navigator.geolocation.getCurrentPosition(function(position) {
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
 
-            // this gets my gps position
-            navigator.geolocation.getCurrentPosition(function(position) {
-                const lat = position.coords.latitude;
-                const lon = position.coords.longitude;
+            // this creates a red sphere
+            const sphere = BABYLON.MeshBuilder.CreateSphere("gps", {
+                diameter: 2
+            }, scene);
 
+            const material = new BABYLON.StandardMaterial("gpsMat", scene);
+            material.emissiveColor = BABYLON.Color3.Red();
+            sphere.material = material;
 
+            // this saves a gps point 30 metres north of me
+            const targetLat = lat + 30 / 111320;
+            const targetLon = lon;
 
-                // this creates a sphere 5 metres north of me
-                const sphere = BABYLON.MeshBuilder.CreateSphere("gps", {
-                    diameter: 1
-                }, scene);
+            // this updates the sphere when i move
+            navigator.geolocation.watchPosition(function(p) {
+                const myLat = p.coords.latitude;
+                const myLon = p.coords.longitude;
 
-                
-                // this puts the sphere 5 metres north of my gps position
-                const targetLat = lat + 5 / 111320;
-                const targetLon = lon;
+                // this calculates the distance to the sphere
+                const north = (targetLat - myLat) * 111320;
+                const east = (targetLon - myLon) * 111320 *
+                    Math.cos(myLat * Math.PI / 180);
 
-                // this calculates the distance from my position
-                const north = (targetLat - lat) * 111320;
-                const east = (targetLon - lon) * 111320 * Math.cos(lat * Math.PI / 180);
-
-                // this places the sphere using gps
+                // this moves the sphere to its gps position
                 sphere.position = new BABYLON.Vector3(east, 0, north);
 
-
-                // this makes the sphere red
-                const material = new BABYLON.StandardMaterial("gpsMat", scene);
-                material.emissiveColor = BABYLON.Color3.Red();
-                sphere.material = material;
-
-
-                // this shows my coordinates
-                console.log("latitude:", lat);
-                console.log("longitude:", lon);
             }, function(error) {
                 console.log("gps error:", error.message);
-            });
+            }, { enableHighAccuracy: true });
 
+            // this shows my first gps coordinates
+            console.log("latitude:", lat);
+            console.log("longitude:", lon);
 
+        }, function(error) {
+            console.log("gps error:", error.message);
+        });
 
         // this rotates the camera smoothly
         engine.runRenderLoop(() => {
