@@ -119,6 +119,20 @@
             }
         });
 
+
+            // this gets my gps position
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                // this shows my coordinates
+                console.log("latitude:", lat);
+                console.log("longitude:", lon);
+            }, function(error) {
+                console.log("gps error:", error.message);
+            });
+
+
         const scene = createScene();
 
         // this rotates the camera smoothly
