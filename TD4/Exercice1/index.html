@@ -135,7 +135,18 @@
                     diameter: 1
                 }, scene);
 
-                sphere.position = new BABYLON.Vector3(0, 0, 5);
+                
+                // this puts the sphere 5 metres north of my gps position
+                const targetLat = lat + 5 / 111320;
+                const targetLon = lon;
+
+                // this calculates the distance from my position
+                const north = (targetLat - lat) * 111320;
+                const east = (targetLon - lon) * 111320 * Math.cos(lat * Math.PI / 180);
+
+                // this places the sphere using gps
+                sphere.position = new BABYLON.Vector3(east, 0, north);
+
 
                 // this makes the sphere red
                 const material = new BABYLON.StandardMaterial("gpsMat", scene);
