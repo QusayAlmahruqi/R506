@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071012">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071012'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c6ff6b' stroke-width='3'/%3E%3Cpath d='M32 13L39 39L32 35L25 39Z' fill='%23c6ff6b'/%3E%3C/svg%3E">
+<title>ORBIT — Spatial explorer · TD5</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js"}}</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<video id="camera" autoplay muted playsinline aria-label="Live rear camera"></video>
+<div id="scene" aria-label="Interactive 3D navigation scene"></div>
+<div class="vignette"></div>
+<header>
+<a class="brand" href="../index.html" aria-label="Back to R506"><span class="brand-icon">◎</span> ORBIT<span class="brand-sub">SPATIAL EXPLORER / 05</span></a>
+<div class="header-right"><span id="mode" class="badge">● DEMO · SOPHIA</span><button id="help" class="icon-button" aria-label="Open guide">?</button></div>
+</header>
+<main>
+<section class="intro"><div class="eyebrow"><span class="live-dot"></span> FIELD SYSTEM / R506</div><h1>The world.<br><em>Another dimension.</em></h1><p>Find your direction. Follow the signal.<br>Explore the space between here and there.</p></section>
+<section class="instruments" aria-label="Navigation instruments">
+<div class="instrument-heading"><span>LOCAL TELEMETRY</span><span class="tiny">01 / LIVE</span></div>
+<div class="heading-value"><span id="heading">000</span><small>° <b id="cardinal">N</b></small></div>
+<div class="compass-strip"><div id="compass-track"></div><span class="compass-pointer">▾</span></div>
+<div class="readings"><div><label>LATITUDE</label><span id="lat">43.6150° N</span></div><div><label>LONGITUDE</label><span id="lon">7.0710° E</span></div><div><label>POSITION</label><span id="accuracy">SIMULATED</span></div><div><label>ORIENTATION</label><span id="sensor">DRAG TO ROTATE</span></div></div>
+<div class="radar-wrap"><canvas id="radar" width="360" height="360" aria-label="Radar showing target directions"></canvas><span class="radar-label">LOCAL RADAR · <b id="range">500 M</b></span></div>
+</section>
+<div id="target-label" class="target-label"><span class="eyebrow">SIGNAL ACQUIRED</span><strong id="floating-name">NORTH BEACON</strong><span id="floating-distance">—</span></div>
+<div class="scene-caption"><span class="crosshair">+</span><span>DRAG TO LOOK AROUND <b>↔</b></span><span id="scene-state">3D SPATIAL VIEW</span></div>
+<aside class="destination">
+<div class="instrument-heading"><span>YOUR DESTINATION</span><span class="tiny">02 / NAVIGATE</span></div>
+<div class="destination-title"><span id="target-number">01</span><h2 id="target-name">North beacon</h2><button id="next" class="icon-button" aria-label="Next destination">↗</button></div>
+<div class="distance"><span id="distance">—</span><small id="distance-unit">METRES AWAY</small></div>
+<div class="bearing-row"><span id="direction-arrow">↑</span><div><strong id="guidance">Follow the signal</strong><small id="bearing">BEARING 000°</small></div></div>
+<div id="map" aria-label="Map: click to set a destination"></div>
+<div class="map-footer"><span>CLICK MAP TO DROP A PIN</span><button id="center-map" aria-label="Center map on current position">⌖</button></div>
+<button id="arrive" class="outline-button" disabled>Move closer to check in</button>
+</aside>
+<section class="bottom-bar"><div class="session"><span class="live-dot"></span><div><strong id="session-title">Explore without limits</strong><span id="session-detail">Demo location · no permissions needed</span></div></div><div class="actions"><button id="demo" class="secondary-button">▶ Auto tour</button><button id="connect" class="primary-button">⌖ Connect my phone</button><button id="camera-toggle" class="secondary-button" hidden>Camera on</button></div></section>
+</main>
+<footer><span>QUSAY ALMAHRUQI <i>/</i> IUT NICE CÔTE D’AZUR</span><span>GEOLOCATION × THREE.JS × AI</span><a href="https://github.com/QusayAlmahruqi/R506" target="_blank" rel="noopener">VIEW PROJECT ↗</a></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="guide"><button id="close-help" class="icon-button" aria-label="Close guide">×</button><span class="eyebrow">WELCOME TO ORBIT</span><h2>Your world, reimagined.</h2><p>A 3D compass and GPS explorer built for TD5 with AI assistance. You guide the experience.</p><ol><li><b>Explore now.</b> Drag the scene, change beacons, or run the automatic demo tour.</li><li><b>Choose somewhere.</b> Click the map to place your own destination.</li><li><b>Go live.</b> Connect your phone for GPS and compass. Enable the rear camera for an AR overlay.</li></ol><p class="note">Demo positions are simulated. Live mode uses your browser’s GPS. The compass works best upright in portrait; magnetic interference affects it. The overlay estimates direction and is not visual world tracking. Distances are straight-line, not walking routes. Use while stationary and check your surroundings.</p><p class="note">Camera and location stay in this page. Map tiles come from OpenStreetMap. Internet is needed for libraries and tiles. iPhone sensors require HTTPS and permission.</p><div class="credits">COURSE: CHRISTOPHE VESTRI · R506 / TD5<br><a href="https://threejs.org/docs/">Three.js docs</a> · <a href="https://leafletjs.com/reference-1.9.4.html">Leaflet docs</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API">Geolocation API</a></div></dialog>
+<noscript>This experience needs JavaScript enabled.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>
